@@ -30,5 +30,8 @@ TEXT = "\n".join(
 )
 
 # Bytes, not text mode: text mode would write the platform's line ends and its default encoding.
+# The gate takes 1 to 1,000 characters: fail loudly here rather than ship an
+# entry the scorer would refuse.
+assert 1 <= len(TEXT.encode("utf-8")) <= 1000, "entry text outside the 1-1000 character gate"
 with open(os.path.join(OUTPUT_DIR, "entry.txt"), "wb") as f:
     f.write(TEXT.encode("utf-8"))
